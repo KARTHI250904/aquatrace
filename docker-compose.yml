@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: aquatrace-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aquatrace}
+      POSTGRES_USER: ${POSTGRES_USER:-aquatrace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - aquatrace_pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aquatrace} -d ${POSTGRES_DB:-aquatrace}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API and Dashboard services will be enabled in Phase I (Sections 23 & 24)
+  # api:
+  #   build: .
+  #   command: uvicorn aquatrace.api.main:app --host 0.0.0.0 --port 8000
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./raw:/app/raw:ro
+  #     - ./data:/app/data
+  #
+  # dashboard:
+  #   build: .
+  #   command: streamlit run src/aquatrace/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+  #   depends_on:
+  #     - api
+  #   ports:
+  #     - "8501:8501"
+
+volumes:
+  aquatrace_pgdata:

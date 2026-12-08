@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aquatrace"
+version = "0.1.0"
+description = "Provenance-aware groundwater depletion analytics and explainable ML framework for western Tamil Nadu."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas==3.1.2",
+    "numpy==2.5.5",
+    "geopandas==1.2.1",
+    "SQLAlchemy==2.1.10",
+    "psycopg[binary]==3.3.9",
+    "scikit-learn==1.9.1",
+    "xgboost==3.4.1",
+    "shap==0.54.1",
+    "fastapi==0.165.2",
+    "uvicorn==0.55.0",
+    "streamlit==1.68.0",
+    "plotly==7.2.0",
+    "pytest==9.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

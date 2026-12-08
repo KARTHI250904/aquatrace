@@ -1,0 +1,13 @@
+digraph G {
+rankdir=LR;
+graph [fontname="Helvetica", fontsize=12, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55];
+node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#555555", margin="0.18,0.1"];
+edge [fontname="Helvetica", fontsize=10, color="#555555", fontcolor="#333333", arrowsize=0.8];
+
+labelloc=t; label=<<B>Figure 3 - Level 0 data flow diagram (context)</B>>; fontsize=14;
+analyst [shape=box, style="filled", fillcolor="#F3F3F3", label="Researcher /\nData Analyst"];admin [shape=box, style="filled", fillcolor="#F3F3F3", label="Administrator"];portals [shape=box, style="filled", fillcolor="#F3F3F3", label="Official data portals\n(CGWB, NWIC, India-WRIS,\nIMD, NASA POWER)"];p0 [shape=box, style="rounded,filled", fillcolor="#FFFFFF", penwidth=1.3, label=<<B>0</B><BR/>AquaTrace\nanalytics system>];
+p0 [fillcolor="#DCE8FA"];
+analyst -> p0 [label="requests"]; p0 -> analyst [label="charts, maps, predictions,\nexplanations, reports"];
+admin -> p0 [label="load jobs"]; p0 -> admin [label="quality reports"];
+portals -> p0 [label="original CSV files"];
+}

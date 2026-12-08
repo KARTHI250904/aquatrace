@@ -1,0 +1,6 @@
+- Before designing or changing any module, read docs/diagrams/README.md and open the matching diagram (docs/diagrams/*.svg or *.png).
+- The diagrams and docs/SRS.md define the architecture: four layers (presentation, analytics, processing, data), 14 modules, stores D1 (raw archive) and D2 (PostgreSQL/PostGIS), use cases UC-01 to UC-09, and the 13-table schema in 09_entity_relationship.
+- Do not add components, tables, endpoints or data flows that are not in the diagrams or the SRS. If a change is needed, propose it and update the diagram and SRS section in the same task.
+- Processes communicate through D2, not directly. Original files in raw/ are read-only.
+- PySpark is optional and used only after a measured bottleneck is documented (SRS 14.3).
+- Where a diagram has no matching SRS section, the SRS wins; never build from a supplementary figure without asking me.

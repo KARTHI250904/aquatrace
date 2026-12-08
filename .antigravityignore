@@ -1,0 +1,6 @@
+# Keep large raw/processed data files out of agent context
+raw/
+data/
+.venv/
+__pycache__/
+.pytest_cache/
